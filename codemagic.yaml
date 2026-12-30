@@ -1,17 +1,17 @@
-workflows
+workflows:
   android-debug:
     name: Android Debug
     max_build_duration: 20
     environment:
       java: 17
     scripts:
-      - name: Unzip project
-        script: unzip -o NovaAI.zip
       - name: Build APK
         script: |
-          cd NovaAI
+          unzip -o nova_ai_starter.zip
+          DIR=$(dirname $(find . -name gradlew | head -1))
+          echo "Project dir: $DIR"
+          cd "$DIR"
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
     artifacts:
-      - NovaAI/app/build/outputs/apk/debug/*.apk
-      
+      - "**/app/build/outputs/apk/debug/*.apk"
