@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
 jobs:
   build:
-        runs-on: ubuntu-22.04
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: |
           unzip -o *.zip -d extracted
-          if [ -f extracted/settings.gradle.kts ] || [ -f extracted/settings.gradle ]; then
+          if [ -f extracted/settings.gradle ] || [ -f extracted/settings.gradle.kts ]; then
             cp -r extracted/. .
           else
             dir=$(find extracted -maxdepth 2 -name "settings.gradle*" -printf "%h\n" | head -1)
@@ -20,13 +20,12 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+          java-version: '17'
       - name: Build debug APK
         run: |
-          chmod +x gradlew || true
-          if [ -f gradlew ]; then ./gradlew assembleDebug; else gradle assembleDebug; fi
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: nova-ai-apk
+          name: app-debug
           path: "**/build/outputs/apk/debug/*.apk"
