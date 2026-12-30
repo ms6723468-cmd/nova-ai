@@ -1,4 +1,4 @@
-workflows:
+workflows
   android-debug:
     name: Android Debug
     max_build_duration: 20
@@ -14,3 +14,4 @@ workflows:
           ./gradlew assembleDebug --no-daemon
     artifacts:
       - NovaAI/app/build/outputs/apk/debug/*.apk
+      
