@@ -1,31 +1,28 @@
 name: Build APK
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: |
-          unzip -o *.zip -d extracted
-          if [ -f extracted/settings.gradle ] || [ -f extracted/settings.gradle.kts ]; then
-            cp -r extracted/. .
-          else
-            dir=$(find extracted -maxdepth 2 -name "settings.gradle*" -printf "%h\n" | head -1)
-            cp -r "$dir"/. .
-          fi
+          unzip -o NovaAI.zip
           ls -la
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - name: Build debug APK
+      - name: Build Debug APK
         run: |
+          cd NovaAI
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: app-debug
-          path: "**/build/outputs/apk/debug/*.apk"
+          name: NovaAI-debug-apk
+          path: NovaAI/app/build/outputs/apk/debug/*.apk
